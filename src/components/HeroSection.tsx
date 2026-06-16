@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CircuitBoard, Cpu, RadioTower } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink";
 
@@ -7,7 +8,7 @@ export function HeroSection() {
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric-500 to-transparent" />
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
         <div>
-          <p className="mb-5 inline-flex rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-sm font-semibold text-cyan-100">
+          <p className="mb-5 inline-flex rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-sm font-semibold text-red-50">
             Robotics, engineering and coding pathways
           </p>
           <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
@@ -27,12 +28,24 @@ export function HeroSection() {
         </div>
 
         <div className="relative min-h-[360px] rounded-lg border border-white/15 bg-white/10 p-5 shadow-glow backdrop-blur">
-          <div className="absolute inset-5 rounded-lg border border-cyan-300/20" />
+          <div className="absolute inset-5 rounded-lg border border-red-200/20" />
           <div className="relative grid h-full min-h-[320px] content-between">
             <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-slate-300">Learning Lab</p>
-                <p className="mt-1 text-2xl font-bold">VMM Robotics Core</p>
+              <div className="flex items-center gap-4">
+                <span className="flex h-16 w-16 shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-white/30">
+                  <Image
+                    src="/ck-education-logo.png"
+                    alt="CK Education Creativkids logo"
+                    width={64}
+                    height={64}
+                    className="h-full w-full object-cover"
+                    priority
+                  />
+                </span>
+                <div>
+                  <p className="text-sm text-slate-300">Learning Lab</p>
+                  <p className="mt-1 text-2xl font-bold">VMM Robotics Core</p>
+                </div>
               </div>
               <RadioTower aria-hidden="true" className="h-8 w-8 text-electric-500" />
             </div>
@@ -50,7 +63,7 @@ export function HeroSection() {
               ))}
             </div>
             <div className="flex items-center gap-4 rounded-lg bg-white p-4 text-navy-950">
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-solar-400">
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-sunshine-400">
                 <CircuitBoard aria-hidden="true" className="h-6 w-6" />
               </div>
               <div>

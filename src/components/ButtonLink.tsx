@@ -15,7 +15,7 @@ export function ButtonLink({ href, children, variant = "primary" }: ButtonLinkPr
       className={cn(
         "focus-ring inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold transition",
         variant === "primary" &&
-          "bg-electric-500 text-navy-950 shadow-glow hover:bg-cyan-300",
+          "bg-electric-500 text-white shadow-glow hover:bg-electric-600",
         variant === "secondary" &&
           "border border-slate-300 bg-white text-slate-900 hover:border-electric-500 hover:text-electric-600",
         variant === "light" &&

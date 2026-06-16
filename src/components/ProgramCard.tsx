@@ -4,9 +4,9 @@ import { Program } from "@/data/programs";
 import { cn } from "@/lib/utils";
 
 const accentClasses = {
-  blue: "bg-electric-500 text-navy-950",
-  yellow: "bg-solar-400 text-navy-950",
-  cyan: "bg-cyan-100 text-cyan-700",
+  red: "bg-electric-500 text-white",
+  yellow: "bg-sunshine-400 text-navy-950",
+  green: "bg-solar-400 text-navy-950",
   slate: "bg-slate-900 text-white"
 };
 

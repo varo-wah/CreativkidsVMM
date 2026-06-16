@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bot } from "lucide-react";
+import Image from "next/image";
 
 const footerLinks = [
   { href: "/programs", label: "Programs" },
@@ -14,8 +14,14 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1.2fr_0.8fr]">
         <div>
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy-950 text-electric-500">
-              <Bot aria-hidden="true" className="h-5 w-5" />
+            <span className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-slate-200">
+              <Image
+                src="/ck-education-logo.png"
+                alt="CK Education Creativkids logo"
+                width={48}
+                height={48}
+                className="h-full w-full object-cover"
+              />
             </span>
             <div>
               <p className="font-bold text-slate-950">Creativkids VMM</p>

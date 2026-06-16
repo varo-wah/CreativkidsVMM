@@ -18,7 +18,7 @@ export type Program = {
   audience: string;
   outcomes: string[];
   icon: LucideIcon;
-  accent: "blue" | "yellow" | "cyan" | "slate";
+  accent: "red" | "yellow" | "green" | "slate";
 };
 
 export const programs: Program[] = [
@@ -42,7 +42,7 @@ export const programs: Program[] = [
     audience: "Students ready for electronics",
     outcomes: ["Read simple circuits", "Program inputs and outputs", "Prototype practical devices"],
     icon: Cpu,
-    accent: "cyan"
+    accent: "green"
   },
   {
     title: "Hiwonder Robotics",
@@ -53,7 +53,7 @@ export const programs: Program[] = [
     audience: "Intermediate to advanced students",
     outcomes: ["Control robotic motion", "Plan complex builds", "Connect code to physical systems"],
     icon: Bot,
-    accent: "blue"
+    accent: "red"
   },
   {
     title: "Coding & AI Foundations",
