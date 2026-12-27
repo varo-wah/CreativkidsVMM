@@ -15,7 +15,7 @@ export default function EventsPage() {
           <SectionHeader
             eyebrow="Events"
             title="Workshops, project weeks and robotics showcases"
-            description="Event details are intentionally conservative until confirmed dates, prices and registration capacity are available."
+            description="Explore upcoming activities for families and students. Dates and fees have yet to be announced."
             headingLevel="h1"
           />
           <div className="mt-10 grid gap-5 md:grid-cols-3">
@@ -35,7 +35,7 @@ export default function EventsPage() {
           </div>
         </div>
       </section>
-      <CTASection title="Want updates for upcoming events?" description="Send a parent or student inquiry and mention the type of workshop you are interested in." />
+      <CTASection title="Want updates for upcoming events?" description="Choose a workshop or showcase and prepare your questions for the team." />
     </>
   );
 }
