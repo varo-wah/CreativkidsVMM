@@ -6,8 +6,8 @@ type CTASectionProps = {
 };
 
 export function CTASection({
-  title = "Ready to map the right robotics pathway?",
-  description = "Share the student’s age, experience and interests. Creativkids VMM can recommend a suitable starting point without overcommitting too early."
+  title = "Which program fits your child?",
+  description = "Tell us what your child likes to build and what they’ve tried so far. We can help you choose a first project."
 }: CTASectionProps) {
   return (
     <section className="bg-navy-950 px-6 py-16 text-white">
@@ -16,8 +16,8 @@ export function CTASection({
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
           <p className="mt-4 text-base leading-7 text-slate-300">{description}</p>
         </div>
-        <ButtonLink href="/contact" variant="primary">
-          Contact Us
+        <ButtonLink href="/contact">
+          Contact us
         </ButtonLink>
       </div>
     </section>

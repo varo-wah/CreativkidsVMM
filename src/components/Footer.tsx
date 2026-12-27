@@ -29,13 +29,13 @@ export function Footer() {
             </div>
           </div>
           <p className="mt-5 max-w-xl text-sm leading-6 text-slate-600">
-            A future-ready Creativkids branch for students learning LEGO robotics,
-            Arduino, Hiwonder platforms, coding and applied engineering.
+            Explore hands-on projects with LEGO robotics,
+            Arduino, Hiwonder robots, and code.
           </p>
         </div>
         <div className="flex flex-wrap items-start gap-3 md:justify-end">
           {footerLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="focus-ring rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-950">
+            <Link key={link.href} href={link.href} className="rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-950">
               {link.label}
             </Link>
           ))}

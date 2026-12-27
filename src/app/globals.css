@@ -2,43 +2,100 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: light;
-  --background: #f8fafc;
-  --foreground: #0b1220;
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-top: 100px;
+  }
+
+  body {
+    font-family: "DM Sans Variable", system-ui, sans-serif;
+    @apply bg-slate-50 text-slate-950;
+  }
+
+  h1, h2, h3, .wordmark {
+    font-family: "Outfit Variable", system-ui, sans-serif;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid #ad171d;
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: #ffe184;
+    color: #211f1d;
+  }
 }
 
-* {
-  box-sizing: border-box;
+@layer components {
+  .site-width {
+    width: min(89%, 1200px);
+    margin-inline: auto;
+  }
+
+  .wordmark {
+    font-size: clamp(.98rem, 4.25vw, 1.42rem);
+    font-weight: 800;
+  }
+
+  .nav-links {
+    @apply absolute inset-x-0 top-full flex-col border-y border-slate-200 bg-white px-[5.5%] py-3 shadow-lg lg:static lg:flex-row lg:gap-[clamp(1.35rem,2.4vw,2.4rem)] lg:border-0 lg:p-0 lg:shadow-none;
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+  }
+
+  .nav-links a {
+    @apply relative py-3 text-[15px] font-bold transition-colors hover:text-electric-600;
+  }
+
+  .nav-links a[aria-current] {
+    @apply text-electric-600;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-links {
+      overflow: visible;
+    }
+
+    .nav-links a[aria-current]::after {
+      content: "";
+      @apply absolute inset-x-1 bottom-1 h-[3px] rounded-full bg-electric-500;
+    }
+  }
+
+  .action {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-6 py-3 text-base font-bold transition motion-safe:hover:-translate-y-0.5;
+  }
+
+  .action-red {
+    @apply bg-electric-500 text-white hover:bg-electric-600;
+  }
+
+  nav .action {
+    @apply min-h-10 py-2.5 text-[15px] sm:min-h-11;
+  }
+
+  .action-outline {
+    @apply border-[1.5px] border-[#bbb7ae] bg-white/60 hover:border-slate-950 hover:bg-white;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    @apply font-extrabold;
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-::selection {
-  background: rgba(18, 184, 255, 0.22);
-}
-
-.grid-pattern {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 44px 44px;
-}
-
-.focus-ring {
-  @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-electric-500;
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
 }

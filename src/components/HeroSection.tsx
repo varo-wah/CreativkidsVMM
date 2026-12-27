@@ -1,79 +1,57 @@
 import Image from "next/image";
-import { CircuitBoard, Cpu, RadioTower } from "lucide-react";
 import { ButtonLink } from "@/components/ButtonLink";
+import { RoverChallenge } from "@/components/RoverChallenge";
+import styles from "./HeroSection.module.css";
+
+function RobotIllustration() {
+  return (
+    <div className={styles.art} aria-hidden="true">
+      <div className={styles.sun} />
+      <svg className="absolute inset-0 h-full w-full overflow-visible" viewBox="0 0 620 540" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <g stroke="#52a138" strokeWidth="7" transform="translate(48 105) rotate(-14)">
+          <path d="m20 2-19 15 19 16M58 2l19 15-19 16M48 -5 31 40" />
+        </g>
+        <path d="m531 59 9-27m12 39 27-20m-14 40 28-1" stroke="#ec2725" strokeWidth="7" />
+        <g stroke="#292620" strokeWidth="3.5">
+          <path d="M2 200c-48 61 33 112 51 73 17-38-48-30-41 19 7 35 46 47 80 27" strokeDasharray="7 10" />
+          <path d="m75 309 24 7-10 24" />
+          <path d="m579 296-33 46 23-2-11 37 42-54-25 4 21-34z" fill="#ffcf34" transform="rotate(9 580 334)" />
+        </g>
+        <path d="M50 469h27m-13-14v28" stroke="#e92c28" strokeWidth="7" transform="rotate(-15 64 469)" />
+        <path d="M520 445h23m-11-11v23" stroke="#5ca836" strokeWidth="6" transform="rotate(15 532 445)" />
+      </svg>
+      <Image src="/robot.webp" alt="" width={1100} height={1100} priority className={styles.robot} />
+    </div>
+  );
+}
 
 export function HeroSection() {
   return (
-    <section className="grid-pattern relative overflow-hidden bg-navy-950 px-6 py-20 text-white sm:py-24 lg:py-28">
-      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-electric-500 to-transparent" />
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
-        <div>
-          <p className="mb-5 inline-flex rounded-lg border border-white/15 bg-white/10 px-3 py-2 text-sm font-semibold text-red-50">
-            Robotics, engineering and coding pathways
+    <section className={styles.hero}>
+      <div className={`site-width ${styles.inner}`}>
+        <div className="relative z-10">
+          <p className={styles.eyebrow}>
+            <span aria-hidden="true" />
+            Robotics &amp; coding for kids
           </p>
-          <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-            Empowering students through robotics, engineering and intelligent systems.
+          <h1 className={styles.title}>
+            Build robots.<br />
+            Write code.<br />
+            <span className="text-electric-500">Think <span className="relative">bigger.
+              <svg aria-hidden="true" className={styles.underline} viewBox="0 0 280 25" fill="currentColor">
+                <path d="M4 15Q121 -8 255 7q20 3 21 10Q152 6 10 24q-13 1-6-9" />
+              </svg>
+            </span></span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-            Creativkids VMM helps students progress from LEGO robotics into Arduino,
-            coding, AI foundations and advanced robotics through practical,
-            project-based learning.
+          <p className={styles.description}>
+            At Creativkids VMM, kids learn robotics, coding, and engineering by building real projects with LEGO, Arduino, and more.
           </p>
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/programs">Explore Programs</ButtonLink>
-            <ButtonLink href="/contact" variant="light">
-              Contact Us
-            </ButtonLink>
+          <div className={styles.actions}>
+            <ButtonLink href="/programs">Explore programs</ButtonLink>
+            <RoverChallenge />
           </div>
         </div>
-
-        <div className="relative min-h-[360px] rounded-lg border border-white/15 bg-white/10 p-5 shadow-glow backdrop-blur">
-          <div className="absolute inset-5 rounded-lg border border-red-200/20" />
-          <div className="relative grid h-full min-h-[320px] content-between">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-4">
-                <span className="flex h-16 w-16 shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-white/30">
-                  <Image
-                    src="/ck-education-logo.png"
-                    alt="CK Education Creativkids logo"
-                    width={64}
-                    height={64}
-                    className="h-full w-full object-cover"
-                    priority
-                  />
-                </span>
-                <div>
-                  <p className="text-sm text-slate-300">Learning Lab</p>
-                  <p className="mt-1 text-2xl font-bold">VMM Robotics Core</p>
-                </div>
-              </div>
-              <RadioTower aria-hidden="true" className="h-8 w-8 text-electric-500" />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                ["Build", "Mechanisms"],
-                ["Code", "Logic"],
-                ["Sense", "Inputs"],
-                ["Iterate", "Testing"]
-              ].map(([label, value]) => (
-                <div key={label} className="rounded-lg border border-white/10 bg-navy-900/80 p-4">
-                  <p className="text-xs uppercase tracking-[0.16em] text-electric-500">{label}</p>
-                  <p className="mt-2 text-sm font-semibold text-white">{value}</p>
-                </div>
-              ))}
-            </div>
-            <div className="flex items-center gap-4 rounded-lg bg-white p-4 text-navy-950">
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-sunshine-400">
-                <CircuitBoard aria-hidden="true" className="h-6 w-6" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold">Project signal</p>
-                <p className="text-sm text-slate-600">Hardware plus software plus student reasoning.</p>
-              </div>
-              <Cpu aria-hidden="true" className="ml-auto h-6 w-6 text-electric-600" />
-            </div>
-          </div>
-        </div>
+        <RobotIllustration />
       </div>
     </section>
   );

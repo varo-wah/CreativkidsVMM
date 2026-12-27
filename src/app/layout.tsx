@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/outfit";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,10 +21,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-slate-50 text-slate-950 antialiased">
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className="min-h-screen antialiased">
+        <a className="sr-only focus:not-sr-only" href="#content">Skip to content</a>
         <Navbar />
-        <main>{children}</main>
+        <main id="content">{children}</main>
         <Footer />
       </body>
     </html>

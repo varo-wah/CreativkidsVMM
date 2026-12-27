@@ -22,7 +22,7 @@ export function SectionHeader({
           {eyebrow}
         </p>
       ) : null}
-      <Heading className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
+      <Heading className="section-title">
         {title}
       </Heading>
       {description ? <p className="mt-4 text-base leading-7 text-slate-600">{description}</p> : null}
