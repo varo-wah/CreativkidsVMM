@@ -1,42 +1,32 @@
-import { Camera, Cpu, Hammer, Presentation } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "@/components/SectionHeader";
+import { programs } from "@/data/programs";
 
-export const metadata = {
-  title: "Gallery"
-};
-
-const galleryItems = [
-  { title: "Robot builds", description: "Student robotics mechanisms, prototypes and challenge builds.", icon: Hammer },
-  { title: "Electronics projects", description: "Arduino circuits, sensor experiments and microcontroller prototypes.", icon: Cpu },
-  { title: "Classroom moments", description: "Hands-on learning, collaboration and debugging in progress.", icon: Camera },
-  { title: "Project showcases", description: "Student presentations and completed engineering challenges.", icon: Presentation }
-];
+export const metadata = { title: "Project gallery" };
 
 export default function GalleryPage() {
   return (
-    <section className="px-6 py-20">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeader
-          eyebrow="Gallery"
-          title="A placeholder gallery prepared for real class media"
-          description="Use this page to add approved classroom photos, student projects and showcase material when assets are available."
-          headingLevel="h1"
-        />
-        <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {galleryItems.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <article key={item.title} className="min-h-[250px] rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-navy-950 text-electric-500">
-                  <Icon aria-hidden="true" className="h-6 w-6" />
-                </div>
-                <h2 className="mt-8 text-xl font-bold text-slate-950">{item.title}</h2>
-                <p className="mt-3 text-sm leading-6 text-slate-600">{item.description}</p>
-              </article>
-            );
-          })}
-        </div>
+    <section className="site-width py-16">
+      <SectionHeader
+        eyebrow="Project gallery"
+        title="What can you build?"
+        description="Explore these illustrated project ideas. Pick a challenge to see the program behind it."
+        headingLevel="h1"
+      />
+      <div className="mt-10 grid gap-5 lg:grid-cols-2">
+        {programs.map(({ title, slug, project }) => (
+          <Link key={slug} href={`/${slug}`} className="group flex flex-col items-center gap-7 rounded-3xl border border-slate-200 bg-white p-7 sm:flex-row">
+            <Image src={`/${slug}.webp`} alt="" width={600} height={600}
+              className="w-44 drop-shadow-lg transition-transform motion-safe:group-hover:-rotate-3 sm:w-1/3" />
+            <div>
+              <h2 className="text-2xl font-bold">{project.name}</h2>
+              <p className="my-4 leading-7 text-slate-600">{project.challenge}</p>
+              <span className="inline-flex items-center gap-1 font-bold text-electric-600">{title} <ArrowUpRight size={18} /></span>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );

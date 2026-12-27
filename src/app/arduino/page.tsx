@@ -1,3 +1,4 @@
+import { ProgramIntro } from "@/components/ProgramIntro";
 import { Cable, Cpu, Zap } from "lucide-react";
 import { CTASection } from "@/components/CTASection";
 import { FeatureCard } from "@/components/FeatureCard";
@@ -10,17 +11,7 @@ export const metadata = {
 export default function ArduinoPage() {
   return (
     <>
-      <section className="bg-navy-950 px-6 py-20 text-white">
-        <div className="mx-auto max-w-6xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-electric-500">Arduino</p>
-          <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">
-            Electronics and microcontroller projects for students ready to prototype.
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-            Arduino helps students connect code to real components, moving from robotics kits into circuits, sensors and practical engineering devices.
-          </p>
-        </div>
-      </section>
+      <ProgramIntro slug="arduino" />
 
       <section className="px-6 py-20">
         <div className="mx-auto max-w-6xl">

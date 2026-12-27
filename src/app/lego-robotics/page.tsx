@@ -1,3 +1,4 @@
+import { ProgramIntro } from "@/components/ProgramIntro";
 import { Cog, Puzzle, ScanSearch } from "lucide-react";
 import { CTASection } from "@/components/CTASection";
 import { FeatureCard } from "@/components/FeatureCard";
@@ -10,17 +11,7 @@ export const metadata = {
 export default function LegoRoboticsPage() {
   return (
     <>
-      <section className="bg-navy-950 px-6 py-20 text-white">
-        <div className="mx-auto max-w-6xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-solar-400">LEGO Robotics</p>
-          <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">
-            Robotics foundations through mechanisms, sensors and clear logic.
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-            LEGO robotics gives students a reliable first platform for understanding how physical design and software decisions affect robot behavior.
-          </p>
-        </div>
-      </section>
+      <ProgramIntro slug="lego-robotics" />
 
       <section className="px-6 py-20">
         <div className="mx-auto max-w-6xl">

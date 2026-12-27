@@ -28,10 +28,34 @@ export const pathways = [
 ];
 
 export const learningModules = [
-  "Introduction to LEGO Robotics",
-  "Sensors and Motors",
-  "Arduino Basics",
-  "Line Following Robot",
-  "Robotic Arm Control",
-  "Computer Vision Introduction"
+  {
+    title: "Introduction to LEGO Robotics",
+    track: "Building",
+    prompt: "Build a chassis with two wheels. How does moving the battery change its balance?"
+  },
+  {
+    title: "Sensors and Motors",
+    track: "Robotics",
+    prompt: "Make a motor turn when a hand approaches a sensor. What should happen as the hand moves away?"
+  },
+  {
+    title: "Arduino Basics",
+    track: "Electronics",
+    prompt: "Program an LED to blink. Which line of code controls the pause between flashes?"
+  },
+  {
+    title: "Line Following Robot",
+    track: "Coding",
+    prompt: "Guide a robot along a dark line. How should the wheels turn if it drifts too far to the right?"
+  },
+  {
+    title: "Robotic Arm Control",
+    track: "Automation",
+    prompt: "Find the joint angles that let the arm pick up a block. Can it return to that spot three times?"
+  },
+  {
+    title: "Computer Vision Introduction",
+    track: "AI foundations",
+    prompt: "Compare pictures of the same brick in sunlight and shade. Which features stay the same?"
+  }
 ];

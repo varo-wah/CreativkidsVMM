@@ -1,3 +1,4 @@
+import { ProgramIntro } from "@/components/ProgramIntro";
 import { CTASection } from "@/components/CTASection";
 import { FeatureCard } from "@/components/FeatureCard";
 import { SectionHeader } from "@/components/SectionHeader";
@@ -10,17 +11,7 @@ export const metadata = {
 export default function HiwonderAdvancedRoboticsPage() {
   return (
     <>
-      <section className="bg-navy-950 px-6 py-20 text-white">
-        <div className="mx-auto max-w-6xl">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-electric-500">Advanced Robotics</p>
-          <h1 className="max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl">
-            Hiwonder robotics, servo control and applied automation projects.
-          </h1>
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-slate-300">
-            This pathway is for students who are ready to work with more capable robotics platforms and more demanding engineering tradeoffs.
-          </p>
-        </div>
-      </section>
+      <ProgramIntro slug="hiwonder-advanced-robotics" />
 
       <section className="px-6 py-20">
         <div className="mx-auto max-w-6xl">

@@ -15,13 +15,13 @@ export default function ProgramsPage() {
         <div className="mx-auto max-w-6xl">
           <SectionHeader
             eyebrow="Programs"
-            title="Choose the right entry point, then keep building"
-            description="Each program is designed as part of a wider pathway. Students can begin with guided robotics and grow toward electronics, coding and advanced systems."
+            title="What would you like to build?"
+            description="Compare projects and experience levels, then select a program to explore the skills behind it."
             headingLevel="h1"
           />
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {programs.map((program) => (
-              <ProgramCard key={program.slug} program={program} />
+              <ProgramCard key={program.slug} program={program} details />
             ))}
           </div>
         </div>
@@ -31,8 +31,8 @@ export default function ProgramsPage() {
         <div className="mx-auto max-w-6xl">
           <SectionHeader
             eyebrow="Pathway"
-            title="A practical structure for mixed experience levels"
-            description="Students should not be pushed into complex tools before their thinking is ready. The pathway gives them room to mature."
+            title="From first build to independent projects"
+            description="Each stage introduces a new challenge, from moving a single motor to coordinating a whole robot."
           />
           <div className="mt-10">
             <LearningPathway />
@@ -40,7 +40,7 @@ export default function ProgramsPage() {
         </div>
       </section>
 
-      <CTASection title="Unsure where to start?" description="Send an inquiry with the student’s age, prior experience and interests. We will recommend a suitable first pathway." />
+      <CTASection />
     </>
   );
 }
